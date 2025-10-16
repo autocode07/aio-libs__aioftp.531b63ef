@@ -1,0 +1,16 @@
+docs/_build
+/build/
+/dist/
+/.coverage
+__pycache__
+*.pyc
+*.egg-info
+.idea
+/.python-version
+/.eggs
+/tags
+/*.py
+.vscode
+.mypy_cache
+.pytest_cache
+coverage.xml
