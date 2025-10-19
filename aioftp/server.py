@@ -373,8 +373,6 @@ class AvailableConnections:
         """
         if self.value is not None:
             self.value -= 1
-            if self.value < 0:
-                raise ValueError("Too many acquires")
 
     def release(self):
         """
