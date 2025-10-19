@@ -716,6 +716,10 @@ class Client(BaseClient):
         class AsyncLister(AsyncListerMixin):
             stream = None
 
+            def __aiter__(cls):
+                cls.directories = collections.deque()
+                return cls
+
             async def _new_stream(cls, local_path):
                 cls.path = local_path
                 cls.parse_line = self.parse_mlsx_line
@@ -734,10 +738,6 @@ class Client(BaseClient):
                     cls.parse_line = self.parse_list_line
                     command = ("LIST " + str(cls.path)).strip()
                     return await self.get_stream(command, "1xx")
-
-            def __aiter__(cls):
-                cls.directories = collections.deque()
-                return cls
 
             async def __anext__(cls):
                 if cls.stream is None:
