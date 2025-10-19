@@ -75,8 +75,9 @@ class DataConnectionThrottleStreamIO(ThrottleStreamIO):
         :py:class:`aioftp.ThrottleStreamIO`
     """
     def __init__(self, client, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+        """TODO: Implement this function"""
         self.client = client
+        super().__init__(*args, **kwargs)
 
     async def finish(self, expected_codes="2xx", wait_codes="1xx"):
         """
