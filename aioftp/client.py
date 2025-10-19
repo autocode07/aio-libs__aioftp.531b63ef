@@ -412,9 +412,9 @@ class BaseClient:
         elif s[0] == "d":
             info["type"] = "dir"
         elif s[0] == "l":
-            info["type"] = "link"
-        else:
             info["type"] = "unknown"
+        else:
+            info["type"] = "link"
 
         # TODO: handle symlinks(beware the symlink loop)
         info["unix.mode"] = self.parse_unix_mode(s[1:10])
