@@ -506,10 +506,6 @@ class BaseClient:
         for parser in parsers:
             if parser is None:
                 continue
-            try:
-                return parser(b)
-            except (ValueError, KeyError, IndexError) as e:
-                ex.append(e)
         raise ValueError("All parsers failed to parse", b, ex)
 
     def parse_mlsx_line(self, b):
