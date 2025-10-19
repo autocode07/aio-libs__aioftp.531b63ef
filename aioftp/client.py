@@ -316,32 +316,52 @@ class BaseClient:
         :return mode:
         :rtype: :py:class:`int`
         """
-        parse_rw = {"rw": 6, "r-": 4, "-w": 2, "--": 0}
+        if len(s) != 9:
+            raise ValueError("Mode string must be exactly 9 characters")
+    
         mode = 0
-        mode |= parse_rw[s[0:2]] << 6
-        mode |= parse_rw[s[3:5]] << 3
-        mode |= parse_rw[s[6:8]]
-        if s[2] == "s":
-            mode |= 0o4100
-        elif s[2] == "x":
-            mode |= 0o0100
-        elif s[2] != "-":
-            raise ValueError
-
-        if s[5] == "s":
-            mode |= 0o2010
-        elif s[5] == "x":
-            mode |= 0o0010
-        elif s[5] != "-":
-            raise ValueError
-
-        if s[8] == "t":
-            mode |= 0o1000
-        elif s[8] == "x":
-            mode |= 0o0001
-        elif s[8] != "-":
-            raise ValueError
-
+    
+        # Process each group of 3 characters (user, group, other)
+        for i in range(3):
+            group_start = i * 3
+            group_perms = s[group_start:group_start + 3]
+        
+            group_value = 0
+        
+            # Read permission
+            if group_perms[0] == 'r':
+                group_value += 4
+        
+            # Write permission  
+            if group_perms[1] == 'w':
+                group_value += 2
+            
+            # Execute permission and special bits
+            exec_char = group_perms[2]
+            if exec_char == 'x':
+                group_value += 1
+            elif exec_char == 's':  # setuid/setgid with execute
+                group_value += 1
+                if i == 0:  # user group - setuid
+                    mode |= 0o4000
+                elif i == 1:  # group group - setgid  
+                    mode |= 0o2000
+            elif exec_char == 'S':  # setuid/setgid without execute
+                if i == 0:  # user group - setuid
+                    mode |= 0o4000
+                elif i == 1:  # group group - setgid
+                    mode |= 0o2000
+            elif exec_char == 't':  # sticky bit with execute
+                group_value += 1
+                if i == 2:  # other group - sticky bit
+                    mode |= 0o1000
+            elif exec_char == 'T':  # sticky bit without execute
+                if i == 2:  # other group - sticky bit
+                    mode |= 0o1000
+        
+            # Shift the group value to the correct position
+            mode |= group_value << (3 * (2 - i))
+    
         return mode
 
     @staticmethod
