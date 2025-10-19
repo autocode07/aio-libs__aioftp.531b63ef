@@ -374,8 +374,6 @@ class BaseClient:
                 if s.startswith('Feb 29'):
                     # Need to find the nearest previous leap year
                     prev_leap_year = now.year
-                    while not calendar.isleap(prev_leap_year):
-                        prev_leap_year -= 1
                     d = datetime.datetime.strptime(
                         f"{prev_leap_year} {s}", "%Y %b %d %H:%M"
                     )
