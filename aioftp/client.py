@@ -716,25 +716,6 @@ class Client(BaseClient):
         class AsyncLister(AsyncListerMixin):
             stream = None
 
-            async def _new_stream(cls, local_path):
-                cls.path = local_path
-                cls.parse_line = self.parse_mlsx_line
-                if raw_command not in [None, "MLSD", "LIST"]:
-                    raise ValueError("raw_command must be one of MLSD or "
-                                     f"LIST, but got {raw_command}")
-                if raw_command in [None, "MLSD"]:
-                    try:
-                        command = ("MLSD " + str(cls.path)).strip()
-                        return await self.get_stream(command, "1xx")
-                    except errors.StatusCodeError as e:
-                        code = e.received_codes[-1]
-                        if not code.matches("50x") or raw_command is not None:
-                            raise
-                if raw_command in [None, "LIST"]:
-                    cls.parse_line = self.parse_list_line
-                    command = ("LIST " + str(cls.path)).strip()
-                    return await self.get_stream(command, "1xx")
-
             def __aiter__(cls):
                 cls.directories = collections.deque()
                 return cls

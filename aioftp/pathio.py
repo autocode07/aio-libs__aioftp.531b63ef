@@ -291,7 +291,8 @@ class AbstractPathIO(abc.ABC):
 
         :rtype: :py:class:`aioftp.pathio.AsyncPathIOContext`
         """
-        return AsyncPathIOContext(self, args, kwargs)
+        """TODO: Implement this function"""
+        pass
 
     @universal_exception
     @defend_file_methods
