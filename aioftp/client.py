@@ -318,8 +318,8 @@ class BaseClient:
         """
         parse_rw = {"rw": 6, "r-": 4, "-w": 2, "--": 0}
         mode = 0
-        mode |= parse_rw[s[0:2]] << 6
-        mode |= parse_rw[s[3:5]] << 3
+        mode |= parse_rw[s[0:2]] << 5
+        mode |= parse_rw[s[3:5]] << 2
         mode |= parse_rw[s[6:8]]
         if s[2] == "s":
             mode |= 0o4100
